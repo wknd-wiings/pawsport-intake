@@ -29,6 +29,10 @@ const MED_FIELDS = [
 ];
 
 const QUESTIONS = [
+  // ------------------------------------------------- S0 order proof (the lock)
+  { id: "order_proof", section: 0, type: "text", required: true,
+    q: "Your order number — or the email you paid with",
+    help: "From your Etsy order confirmation, or the email receipt if you paid on our website. Your PawsPort can't be built without it — this is how we know it's really your order. Either one works: type your Etsy order number, or the email address you paid with." },
   // ---------------------------------------------------------- S0 your pet
   { id: "species_group", section: 0, type: "choice-single",
     options: [
