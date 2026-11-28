@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PawPort — the pet care passport — Tell Us About Your Pet</title>
+<title>PawsPort — the pet care passport — Tell Us About Your Pet</title>
 <style>
   :root{
     --teal:#256D68; --teal-dark:#1B4F4B; --teal-light:#E2EFEC;
@@ -81,7 +81,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>PawPort</h1>
+    <h1>PawsPort</h1>
     <p>the pet care passport — because they're family too</p>
     <p>Answer a few questions. We build the passport for you.</p>
   </header>
@@ -109,12 +109,12 @@
 
   <div class="privacy">
     <b>Our promise:</b> we never keep your information. Your answers pass through only to
-    build your PawPort. Once your passport is generated and sent to you, everything is
+    build your PawsPort. Once your passport is generated and sent to you, everything is
     deleted from our side.
   </div>
 
   <footer class="fine">
-    PawPort is an organizational tool. It records your own instructions, in your own words.
+    PawsPort is an organizational tool. It records your own instructions, in your own words.
     It is not legal advice and not veterinary advice, and it does not replace your
     veterinarian or your boarding facility's own forms.
   </footer>
@@ -123,7 +123,7 @@
 <script src="intake.js"></script>
 <script>
 "use strict";
-const KEY = "pawport_intake_v1";
+const KEY = "pawsport_intake_v1";
 let answers = {};
 try { answers = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { answers = {}; }
 let idx = 0;
@@ -278,10 +278,10 @@ function renderFinish(vis) {
   let h = "";
   h += '<p class="part">Finish</p>';
   h += '<h2 class="q">Here is everything you told us.</h2>';
-  h += '<p class="help">Read it over. If anything is wrong, use “Go back to a part” below to fix it. When it looks right, send it — your PawPort arrives by email within 24–48 hours. After it is sent, your answers are deleted from our side.</p>';
+  h += '<p class="help">Read it over. If anything is wrong, use “Go back to a part” below to fix it. When it looks right, send it — your PawsPort arrives by email within 24–48 hours. After it is sent, your answers are deleted from our side.</p>';
   h += '<div class="reviewbox">' + esc(pretty) + "</div>";
   h += '<form method="POST" action="https://formsubmit.co/wkndwiings@gmail.com" style="margin-top:18px">';
-  h += '<input type="hidden" name="_subject" value="PawPort — new questionnaire (' + esc(answers.pet_name || "pet") + ')">';
+  h += '<input type="hidden" name="_subject" value="PawsPort — new questionnaire (' + esc(answers.pet_name || "pet") + ')">';
   h += '<input type="hidden" name="_captcha" value="false">';
   h += '<input type="hidden" name="pet_name" value="' + esc(answers.pet_name || "") + '">';
   h += '<input type="hidden" name="species" value="' + esc(answers.species_group || "") + '">';
@@ -290,7 +290,7 @@ function renderFinish(vis) {
   h += '<input type="hidden" name="delivery_email" value="' + esc(answers.delivery_email || "") + '">';
   h += '<input type="hidden" name="answers_json" value="' + esc(pretty) + '">';
   h += '<div class="nav"><button class="btn secondary" id="backlast" type="button">Back</button>' +
-       '<button class="btn" type="submit">Send my answers — build my PawPort</button></div>';
+       '<button class="btn" type="submit">Send my answers — build my PawsPort</button></div>';
   h += "</form>";
   card.innerHTML = h;
   document.getElementById("backlast").addEventListener("click", () => { idx = Math.max(0, vis.length - 1); render(); });
@@ -316,7 +316,7 @@ if (Object.keys(answers).length > 2) {
 }
 render();
 </script>
-<script data-goatcounter="https://pawport.goatcounter.com/count"
+<script data-goatcounter="https://pawsport.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
