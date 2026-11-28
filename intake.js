@@ -1,4 +1,4 @@
-/* PawPort — intake data + assembler.
+/* PawsPort — intake data + assembler.
    The pet care passport questionnaire. Adapted from the plan's 56 questions
    for ALL species (Nov 27, 2026 locked ruling) plus the competitor gap-sweep
    additions (habitat & equipment, pickup permissions, pet insurance,
@@ -40,7 +40,7 @@ const QUESTIONS = [
       { v: "other", t: "Other" },
     ],
     q: "What kind of pet is this?",
-    help: "Pick the closest one. PawPort covers every kind of pet — the questions change to fit yours, so a bearded dragon gets habitat questions and a dog gets walk questions." },
+    help: "Pick the closest one. PawsPort covers every kind of pet — the questions change to fit yours, so a bearded dragon gets habitat questions and a dog gets walk questions." },
   { id: "pet_name", section: 0, type: "text",
     q: "What is your pet's name?",
     help: "The name on their paperwork — the vet and the boarding desk use this one." },
@@ -97,7 +97,7 @@ const QUESTIONS = [
     q: "What is the best phone number to reach you while you're away?",
     help: "The one you'll actually answer on the trip, with the area code." },
   { id: "delivery_email", section: 2, type: "email",
-    q: "What email should we send the finished PawPort to?",
+    q: "What email should we send the finished PawsPort to?",
     help: "Your passport arrives here as a PDF within 24–48 hours of you finishing these questions." },
   { id: "backup_email", section: 2, type: "email",
     q: "Is there a backup email you'd also like it sent to? (optional)",
@@ -206,7 +206,7 @@ const QUESTIONS = [
   // --------------------------------------------------------- S6 medications
   { id: "medications", section: 6, type: "med-list",
     q: "What medications does your pet take? Add one entry per medicine.",
-    help: "Include flea, tick, and heartworm preventives — sitters forget those most. If your pet takes none, tap “No medications” and move on. This is your own record, copied from your labels — PawPort never suggests a medicine or a dose." },
+    help: "Include flea, tick, and heartworm preventives — sitters forget those most. If your pet takes none, tap “No medications” and move on. This is your own record, copied from your labels — PawsPort never suggests a medicine or a dose." },
   { id: "med_notes", section: 6, type: "textarea",
     q: "Anything else about medicines the sitter should know?",
     help: "Where the pill organizer lives, the trick that makes doses easy, what a refused dose looks like. Optional — skip if there's nothing." },
@@ -293,7 +293,7 @@ const QUESTIONS = [
       { key: "date", label: "Today's date" },
     ],
     q: "Sign the authorization: type your full name and today's date.",
-    help: "It prints as a signature line in the passport, with your typed name and the date, so the vet or boarding desk can see the authorization came from you. PawPort records YOUR instructions — it is not a legal document and doesn't replace the facility's own forms." },
+    help: "It prints as a signature line in the passport, with your typed name and the date, so the vet or boarding desk can see the authorization came from you. PawsPort records YOUR instructions — it is not a legal document and doesn't replace the facility's own forms." },
 
   // ---------------------------------------------------------- S11 house notes
   { id: "house_entry", section: 11, type: "textarea", showIf: { stay: ["home_sitter"] },
