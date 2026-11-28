@@ -170,6 +170,7 @@ function render() {
   h += '<h2 class="q">' + esc(qq.q) + "</h2>";
   h += '<p class="help">' + esc(qq.help) + "</p>";
   h += '<div id="field"></div>';
+  h += '<p id="reqwarn" class="hidden" style="color:var(--red);font-weight:bold;margin:14px 0 0"></p>';
   h += '<div class="nav">';
   h += '<button class="btn secondary" id="back" type="button"' + (idx === 0 ? " disabled" : "") + ">Back</button>";
   h += '<button class="btn" id="next" type="button">' + (idx === vis.length - 1 ? "Review my answers" : "Next") + "</button>";
@@ -177,7 +178,18 @@ function render() {
   card.innerHTML = h;
   buildField(qq);
   document.getElementById("back").addEventListener("click", () => { collect(qq); idx = Math.max(0, idx - 1); render(); });
-  document.getElementById("next").addEventListener("click", () => { collect(qq); idx++; render(); window.scrollTo(0, 0); });
+  document.getElementById("next").addEventListener("click", () => {
+    collect(qq);
+    if (qq.required && !String(answers[qq.id] || "").trim()) {
+      const w = document.getElementById("reqwarn");
+      w.textContent = "We need this one before we can go on — your PawsPort can't be built without it. Type your Etsy order number, or the email address you paid with.";
+      w.classList.remove("hidden");
+      const inp = document.getElementById("in");
+      if (inp) inp.focus();
+      return;
+    }
+    idx++; render(); window.scrollTo(0, 0);
+  });
 }
 
 function buildField(qq) {
@@ -273,6 +285,16 @@ function collect(qq) {
 function renderFinish(vis) {
   barLabel.textContent = "All questions answered — one last look";
   bar.style.width = "100%";
+  if (!String(answers.order_proof || "").trim()) {
+    let h = "";
+    h += '<p class="part">Finish</p>';
+    h += '<h2 class="q">One thing is missing: your order number.</h2>';
+    h += '<p class="help">We build one PawsPort per order, so your answers can only be sent with the order number from your Etsy order confirmation — or the email address you paid with. It is the very first question.</p>';
+    h += '<div class="nav"><button class="btn" id="gotoorder" type="button">Go to the first question</button></div>';
+    card.innerHTML = h;
+    document.getElementById("gotoorder").addEventListener("click", () => { idx = 0; render(); window.scrollTo(0, 0); });
+    return;
+  }
   const built = assemble(answers);
   const pretty = JSON.stringify(built, null, 2);
   let h = "";
@@ -288,6 +310,7 @@ function renderFinish(vis) {
   h += '<input type="hidden" name="stay_type" value="' + esc(answers.stay_type || "") + '">';
   h += '<input type="hidden" name="owner_name" value="' + esc(answers.owner_name || "") + '">';
   h += '<input type="hidden" name="delivery_email" value="' + esc(answers.delivery_email || "") + '">';
+  h += '<input type="hidden" name="order_proof" value="' + esc(answers.order_proof || "") + '">';
   h += '<input type="hidden" name="answers_json" value="' + esc(pretty) + '">';
   h += '<div class="nav"><button class="btn secondary" id="backlast" type="button">Back</button>' +
        '<button class="btn" type="submit">Send my answers — build my PawsPort</button></div>';
